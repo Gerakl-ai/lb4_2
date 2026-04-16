@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание №2 — Статья и боковое меню</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Roboto, sans-serif;
+            background: #fffaf5;
+            color: #2c3e50;
+        }
+
+        
+        .layout {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+        }
+
+            
+            .layout__article {
+                flex: 3;
+                background: white;
+                border: 1px solid #ddd;
+                border-radius: 10px;
+                padding: 30px;
+                box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            }
+
+            
+            .layout__sidebar {
+                flex: 1;
+
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+
+        
+        .article__title {
+            color: #8e44ad;
+            margin-top: 0;
+        }
+
+        .article__subtitle {
+            color: #2c3e50;
+            margin-top: 25px;
+            border-bottom: 2px solid #8e44ad;
+            padding-bottom: 5px;
+        }
+
+        .article__text {
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .article__quote {
+            background: #f8f0ff;
+            border-left: 4px solid #8e44ad;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #6c2f86;
+        }
+
+
+        
+        .sidebar {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+
+            .sidebar__title {
+                margin: 0 0 15px 0;
+                color: white;
+                background: #8e44ad;
+                padding: 8px 12px;
+                border-radius: 6px;
+                font-size: 16px;
+            }
+
+            .sidebar__list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .sidebar__item {
+                padding: 8px 0;
+                border-bottom: 1px dashed #ddd;
+            }
+
+                .sidebar__item:last-child {
+                    border-bottom: none;
+                }
+
+            .sidebar__link {
+                color: #2c3e50;
+                text-decoration: none;
+            }
+
+                .sidebar__link:hover {
+                    color: #8e44ad;
+                    text-decoration: underline;
+                }
+
+
+        
+        @media (max-width: 800px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .layout__sidebar {
+                flex-direction: row;
+            }
+
+            .sidebar {
+                flex: 1;
+            }
+        }
+
+
+        
+        @media (max-width: 600px) {
+
+            .layout {
+                padding: 10px;
+                gap: 15px;
+            }
+
+            .layout__sidebar {
+                flex-direction: column;
+            }
+
+            .layout__article {
+                padding: 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        
+        <article class="layout__article">
+
+            <h1 class="article__title">💪 Массонабор: как есть, чтобы расти</h1>
+
+            <p class="article__text">
+                Массонабор — это не просто «больше жрать». Это точная наука, в которой
+                каждая булка работает на твой бицепс. Без правильного питания даже
+                самые тяжёлые тренировки не дадут результата — мышцам нужно топливо
+                для роста, а тебе — энергия, чтобы добить последний повтор.
+            </p>
+
+            <div class="article__quote">
+                «Мышцы куются на кухне, а не в зале» — старая истина,
+                которую знает каждый настоящий атлет.
+            </div>
+
+            <h2 class="article__subtitle">Главное правило — профицит калорий</h2>
+            <p class="article__text">
+                Чтобы набирать массу, нужно есть <b>больше</b>, чем тратишь. Плюс
+                300–500 ккал к норме в день — и ты стабильно растёшь на 2–4 кг в
+                месяц. Без профицита мышцы просто не из чего строить, как дом без
+                кирпичей. Именно поэтому Герыч всегда держит под рукой парочку
+                MASS-булок — чтобы добрать калории в любой момент.
+            </p>
+
+            <h2 class="article__subtitle">Белок — фундамент роста</h2>
+            <p class="article__text">
+                Норма для массонабора — <b>1.6–2.2 г белка на кг веса</b>. Если ты
+                весишь 80 кг — тебе нужно 130–180 г белка в день. Это 5–6 приёмов
+                пищи с мясом, яйцами, творогом или протеиновой выпечкой. Анаболический
+                круассан с 28 г белка закрывает почти треть дневной нормы — быстро,
+                вкусно и без возни с плитой.
+            </p>
+
+            <h2 class="article__subtitle">Углеводы — твоя энергия</h2>
+            <p class="article__text">
+                Медленные углеводы (овсянка, рис, макароны из твёрдых сортов) дают
+                энергию на тренировку и восстановление. Быстрые (бананы, мёд, булки
+                после зала) — закрывают «углеводное окно» сразу после тренировки,
+                когда тело максимально голодно и готово использовать всё на рост.
+            </p>
+
+            <h2 class="article__subtitle">Секретный ингредиент — постоянство</h2>
+            <p class="article__text">
+                Один приём пищи в день массы не даст. Режим — это 4–6 приёмов пищи
+                каждые 3 часа, без пропусков. Мышцы растут 24/7, поэтому и кормить
+                их нужно регулярно. Настоящий прогресс приходит к тем, кто ест по
+                расписанию даже в выходные.
+            </p>
+
+            <div class="article__quote">
+                💡 Совет от Герыча: приготовь еду на неделю заранее.
+                Голодный атлет — слабый атлет.
+            </div>
+
+        </article>
+
+        
+        <aside class="layout__sidebar">
+
+            <section class="sidebar">
+                <h3 class="sidebar__title">🔥 План питания</h3>
+                <ul class="sidebar__list">
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">Расчёт калорий</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">Баланс БЖУ</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">Меню на день</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">Питание до тренировки</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">Углеводное окно</a></li>
+                </ul>
+            </section>
+
+            <section class="sidebar">
+                <h3 class="sidebar__title">💪 Хиты от Герыча</h3>
+                <ul class="sidebar__list">
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">MASS-Булка Премиум</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">Анаболический круассан</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">Protein Brownie Titan</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">Gains Donut</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="#">Mega Protein Waffle</a></li>
+                </ul>
+            </section>
+
+        </aside>
+
+    </div>
+
+</body>
+</html>
